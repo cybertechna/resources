@@ -119,6 +119,10 @@ Once each row has an answer, sort the list into tiers. The tier definitions are 
 
 The U.S. government used a similar approach for its own systems. OMB's [M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf) tells agencies to prioritize high-impact systems and high value assets, along with other systems that hold highly sensitive data or are particularly vulnerable to quantum attack. It also names systems that use the listed algorithms for logical access control, and data expected to stay mission-sensitive in 2030.
 
+::: {.note title="A template, not a requirement"}
+OMB M-26-15 applies to federal agencies and excludes national security systems. It is used here as a template to borrow from; it does not bind a private company.
+:::
+
 Two things to watch:
 
 - **Rank the data, not the server.** One server can hold a Tier A archive and a Tier D cache. Record both, and migrate to the higher tier.
@@ -149,6 +153,10 @@ That gives a rough guide to who will answer quickly. Cloud and browser vendors a
 | Evidence | Can you give us a cryptographic or software bill of materials that lists the algorithms in the product? |
 | Fallback | If a new algorithm is found weak, as HAWK was in July 2026, how fast can you ship a replacement? |
 | Cost and timing | What does the upgrade cost, what downtime does it need, and is it covered by our current contract? |
+
+::: {.note title="Versions change"}
+The library and browser versions in this playbook come from Cloudflare's support page, and they change often. Confirm them against each project before you act on them.
+:::
 
 **What to do with the answers.** Record each one in a tracker with a response date and a risk rating. A blank template is in Appendix B. "Change type" in the template is configuration, update, or replacement. Three habits matter more than the format. Put a date on every answer, since "on the roadmap" decays. Treat a non-answer as an answer, and rate the vendor accordingly. Add the questions to vendor reviews and contract renewals so the next review asks them without being reminded. Have counsel look at any contract wording before you send it.
 
@@ -201,6 +209,10 @@ openssl s_client -connect example.com:443 -groups X25519MLKEM768
 ```
 
 The `-groups` option is documented in the [OpenSSL s_client manual](https://docs.openssl.org/3.5/man1/openssl-s_client/), and RFC 10024 names the group. If the handshake completes, the server accepted the hybrid group. If it fails with a handshake error, the server does not offer it. Replace `example.com` with your own host, and run the test from a lab machine first.
+
+::: {.note title="Before you depend on this test"}
+The command is built from the documented `-groups` option and the group name in RFC 10024, and the manual does not describe what the output looks like. Try it on a host you own, and also on a host you know supports the hybrid group, before you depend on it.
+:::
 
 The governments' milestones give you outer limits to plan inside.
 
@@ -260,14 +272,7 @@ Pages used:
 - [CISA, Product Categories for Technologies That Use Post-Quantum Cryptography Standards](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards).
 - [CISA bulletin on product categories](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/405c246), 23 January 2026, and [Infosecurity Magazine's report on it](https://www.infosecurity-magazine.com/news/cisa-post-quantum-cryptography/).
 
-Before you rely on this:
-
-- **CISA's category list.** The category names and buying advice come from press coverage of the list, and the CISA bulletin itself does not repeat them. Check them against [CISA's page](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards), which could not be opened while this playbook was written.
-- **The OpenSSL test.** The command is built from the documented `-groups` option and the group name in RFC 10024, and the manual does not describe what the output looks like. Try it on a host you own, and also on a host you know supports the hybrid group, before you depend on it.
-- **OMB M-26-15.** It applies to federal agencies and excludes national security systems. It is used here as a template to borrow from, and it does not bind a private company.
-- **Version numbers.** The library and browser versions come from Cloudflare's page. Confirm them against each project.
-- **Cybertechna's own material.** The tiers, the waves, the question set, the tracker columns, the drill, and its measures are suggestions built on the sources above and the Q-Day post. They are not from a standard. Your mileage may vary, so use them as a starting point of your own.
-- **Dates in the Q-Day post.** The CNSA 2.0, EU, and IR 8547 dates there come from secondary summaries. Confirm them against the publications before you cite them.
+**Before you rely on this: Cybertechna's own material.** The tiers, the waves, the question set, the tracker columns, the drill, and its measures are suggestions built on the sources above and the Q-Day post. They are not from a standard. Your mileage may vary, so use them as a starting point of your own.
 
 # Appendix A: One-page worksheet
 
