@@ -48,7 +48,7 @@ It is the practical companion to Cybertechna's [Q-Day post](https://cybertechna.
 | 4. Order | Migrate in waves, starting with the edges you control and the data most exposed to recording | A sequence you can budget |
 | 5. Rehearse | Run a drill that swaps an algorithm on one system and time it | A measured baseline |
 
-The playbook closes with a list of sources, then two appendices: a one-page worksheet with a 90-day checklist (Appendix A) and a blank vendor tracker (Appendix B).
+The playbook closes with a list of sources and notes on what to verify, then two appendices: a one-page worksheet with a 90-day checklist (Appendix A) and a blank vendor tracker (Appendix B).
 
 ## Who it is for
 
@@ -243,7 +243,7 @@ The case for rehearsing is recent. The Q-Day post records that an attack found w
 
 Repeat the drill at least once a year, and after any large change to the environment. The Q-Day plan already calls for an annual review, and the drill result is its most useful input.
 
-# Sources
+# Sources and what to verify
 
 *As of 10 December 2026.*
 
@@ -259,6 +259,15 @@ Pages used:
 - [Cloudflare, post-quantum support](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/index.md), a vendor page whose version numbers change often.
 - [CISA, Product Categories for Technologies That Use Post-Quantum Cryptography Standards](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards).
 - [CISA bulletin on product categories](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/405c246), 23 January 2026, and [Infosecurity Magazine's report on it](https://www.infosecurity-magazine.com/news/cisa-post-quantum-cryptography/).
+
+Before you rely on this:
+
+- **CISA's category list.** The category names and buying advice come from press coverage of the list, and the CISA bulletin itself does not repeat them. Check them against [CISA's page](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards), which could not be opened while this playbook was written.
+- **The OpenSSL test.** The command is built from the documented `-groups` option and the group name in RFC 10024, and the manual does not describe what the output looks like. Try it on a host you own, and also on a host you know supports the hybrid group, before you depend on it.
+- **OMB M-26-15.** It applies to federal agencies and excludes national security systems. It is used here as a template to borrow from, and it does not bind a private company.
+- **Version numbers.** The library and browser versions come from Cloudflare's page. Confirm them against each project.
+- **Cybertechna's own material.** The tiers, the waves, the question set, the tracker columns, the drill, and its measures are suggestions built on the sources above and the Q-Day post. They are not from a standard. Your mileage may vary, so use them as a starting point of your own.
+- **Dates in the Q-Day post.** The CNSA 2.0, EU, and IR 8547 dates there come from secondary summaries. Confirm them against the publications before you cite them.
 
 # Appendix A: One-page worksheet
 
