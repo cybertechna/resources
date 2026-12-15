@@ -26,6 +26,9 @@ Front matter (pandoc ignores the block):
       order: 10                   # optional, lower shows first
       download-name: cybertechna_ciso-strategic-executive.pdf   # optional
       live-href: /resources/some-page   # optional: a free web version, adds a "Live (FREE)" button
+      landing: true               # optional: also build a summary page at /resources/<slug> with the download form.
+                                  # Its text is lifted from the document's "Executive summary" and "What is inside"
+                                  # sections (top-level # headings), so the page and the PDF say the same thing.
 
 Credentials: an env file outside the repos (default ~/.config/cloudflare/cybertechna-r2.env, override with
 CYBERTECHNA_R2_ENV) defining R2_ACCOUNT_ID, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY (the bucket-scoped R2 token's
@@ -148,7 +151,60 @@ def build_card(md: Path, meta: dict, rid: str) -> tuple[str, dict]:
     }
     if res.get("live-href"):
         card["liveHref"] = str(res["live-href"])
+    if str(res.get("landing")).lower() == "true":
+        card["landing"] = build_landing(md, meta)
     return slug, card
+
+
+def md_sections(md: Path) -> dict:
+    """Top-level (# ) sections of the document body, heading line excluded, ignoring # inside code fences."""
+    text = md.read_text(encoding="utf-8").split("\n")
+    end = next((i for i, ln in enumerate(text[1:], 1) if ln.strip() in ("---", "...")), 0)
+    out: dict = {}
+    name, buf, fence = None, [], False
+    for ln in text[end + 1:]:
+        if ln.lstrip().startswith("```"):
+            fence = not fence
+        m = re.match(r"^# (.+?)\s*$", ln) if not fence else None
+        if m:
+            if name is not None:
+                out[name] = "\n".join(buf).strip()
+            name, buf = m.group(1).strip().lower(), []
+        elif name is not None:
+            buf.append(ln)
+    if name is not None:
+        out[name] = "\n".join(buf).strip()
+    return out
+
+
+def to_html(markdown: str) -> str:
+    r = subprocess.run(["pandoc", "-f", "markdown", "-t", "html", "--wrap=none"], input=markdown, capture_output=True, text=True)
+    if r.returncode != 0:
+        die(f"pandoc could not convert a section: {r.stderr.strip()}")
+    # Plain markup only: no pandoc column widths or inline styles (the page styles tables itself).
+    html = re.sub(r"<colgroup>.*?</colgroup>\s*", "", r.stdout, flags=re.S)
+    html = re.sub(r' style="[^"]*"', "", html)
+    return html.strip()
+
+
+def build_landing(md: Path, meta: dict) -> dict:
+    secs = md_sections(md)
+    for need in ("executive summary", "what is inside"):
+        if not secs.get(need):
+            die(f"landing: true needs a top-level '# {need.title()}' section in {md.name}")
+
+    def plain(key: str) -> str:
+        v = meta.get(key)
+        return v.strip() if isinstance(v, str) else ""
+
+    landing = {
+        "summaryHtml": to_html(secs["executive summary"]),
+        "insideHtml": to_html(secs["what is inside"]),
+    }
+    for key, field in (("subtitle", "subtitle"), ("audience", "audience"), ("date", "date"), ("header", "label")):
+        if plain(key):
+            landing[field] = plain(key)
+    return landing
 
 
 def pdf_path(md: Path, meta: dict) -> Path:
@@ -217,6 +273,8 @@ def main() -> None:
     out.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote card {out}")
     print(f"deep link: /resources?open={slug}   visitors save the file as {card['downloadName']}")
+    if "landing" in card:
+        print(f"summary page: /resources/{slug}")
     print("next: commit both repos (this one for the new id, the site for the card), then deploy the site.")
 
 
