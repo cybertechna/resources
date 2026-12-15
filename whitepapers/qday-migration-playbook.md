@@ -11,6 +11,8 @@ audience: "Security leads, infrastructure owners, and vendor-risk managers"
 toc: true
 toc-depth: 1
 numbersections: false
+topcolor: charcoal
+bottomcolor: darkgrey
 backpage-title: "Start the migration before the machine exists"
 backpage-text: "Cybertechna helps organizations build a cryptographic inventory, rank their exposure, and turn a migration into a plan with an owner, an order, and a budget. If you want help applying this playbook, get in touch."
 # Website entry (read by publish-resource.py; pandoc ignores it)

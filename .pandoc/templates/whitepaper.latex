@@ -50,7 +50,7 @@ $if(subtitle)$
 $endif$
   \vfill
   \begin{tcolorbox}[enhanced, colback=white, colframe=white, sharp corners, boxrule=0pt, width=0.6\textwidth,
-      halign=center, valign=center, top=10pt, bottom=10pt, left=10pt, right=10pt, shadow={0mm}{-1mm}{0.5mm}{black!20}]
+      halign=center, valign=center, top=10pt, bottom=10pt, left=10pt, right=10pt]
     \includegraphics[width=\linewidth]{\cyblogobanner}
   \end{tcolorbox}\par
   \vspace{1cm}

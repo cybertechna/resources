@@ -12,6 +12,7 @@
 \definecolor{navyblue}{HTML}{172554}
 \definecolor{slate}{HTML}{010619}
 \definecolor{charcoal}{HTML}{333333}
+\definecolor{darkgrey}{HTML}{1A1A1A}
 \definecolor{lightgray}{HTML}{F4F6F8}
 \definecolor{cybermuted}{HTML}{5B6573}
 \definecolor{cyberline}{HTML}{D5DBE3}
