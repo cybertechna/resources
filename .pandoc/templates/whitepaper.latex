@@ -49,9 +49,9 @@ $if(subtitle)$
   {\large\itshape\color{white!82!cyberblue} $subtitle$\par}
 $endif$
   \vfill
-  \begin{tcolorbox}[enhanced, colback=white, colframe=white, sharp corners, boxrule=0pt, width=0.6\textwidth,
-      halign=center, valign=center, top=10pt, bottom=10pt, left=10pt, right=10pt]
-    \includegraphics[width=\linewidth]{\cyblogobanner}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=white, sharp corners, boxrule=0pt, width=0.68\textwidth,
+      halign=center, valign=center, top=7pt, bottom=7pt, left=8pt, right=8pt]
+    \includegraphics[width=\linewidth]{\cyblogocover}
   \end{tcolorbox}\par
   \vspace{1cm}
   \begin{flushleft}

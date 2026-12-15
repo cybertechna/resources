@@ -208,7 +208,7 @@ def check_environment(verbose: bool = True) -> bool:
     for font in FONTS:
         found = subprocess.run([kpse, font], text=True, capture_output=True).stdout.strip() if kpse else ""
         report(bool(found), f"font {font}" + ("" if found else " (ships with TeX Live)"))
-    for asset in ("cybertechna-logo-tagline-1200.png", "cybertechna-logo-1200.png", "kevin.png"):
+    for asset in ("cybertechna-logo-tagline-1200.png", "cybertechna-logo-tagline-tight-1200.png", "cybertechna-logo-1200.png", "kevin.png"):
         report((ASSETS / asset).exists(), f".pandoc/assets/{asset}")
     mmdc = find_mmdc()
     if verbose:
@@ -302,6 +302,7 @@ def run_job(job: Job, set_meta: list[str], extra: list[str], tex: bool, force: b
         if tex:
             cmd += ["--standalone", "--to", "latex"]
         for var, name in (("cyber-logo", "cybertechna-logo-tagline-1200.png"),
+                          ("cyber-logo-cover", "cybertechna-logo-tagline-tight-1200.png"),
                           ("cyber-logo-small", "cybertechna-logo-1200.png"),
                           ("cyber-photo", "kevin.png")):
             if (ASSETS / name).exists():

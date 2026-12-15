@@ -179,6 +179,8 @@
 \newcommand{\cybmeta}[2]{\ifstrempty{#2}{}{{\color{cybermuted}\cybcapsfont\fontsize{6.5}{8}\selectfont\MakeUppercase{#1}}\hspace{0.5em}{#2}\hspace{1.8em}}}
 % Logo files: the builder passes absolute paths; running pandoc by hand falls back to ./img/ beside the Markdown.
 \newcommand{\cyblogobanner}{$if(cyber-logo)$$cyber-logo$$else$img/cybertechna-logo-tagline-1200.png$endif$}
+% Tagline logo cropped close to the ink (cover pages, where the white box should be mostly logo).
+\newcommand{\cyblogocover}{$if(cyber-logo-cover)$$cyber-logo-cover$$else$img/cybertechna-logo-tagline-tight-1200.png$endif$}
 \newcommand{\cyblogosmall}{$if(cyber-logo-small)$$cyber-logo-small$$else$img/cybertechna-logo-1200.png$endif$}
 \newcommand{\cybauthorphoto}{$if(cyber-photo)$$cyber-photo$$else$img/kevin.png$endif$}
 
