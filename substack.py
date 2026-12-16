@@ -89,6 +89,10 @@ def main():
         name = name or rid.replace("-", " ").title()
         parts.append(f'<p>Go further: <a href="{SITE}/resources/{rid}">{html.escape(name)}</a></p>')
 
+    tags = ", ".join(t.strip().strip("\"'") for t in (meta.get("tags") or "").strip("[]").split(",") if t.strip())
+    if tags:
+        parts.append(f"<hr><p><small>Tags (not part of the post):</small><br>{html.escape(tags)}</p>")
+
     page = Path(tempfile.gettempdir()) / f"substack-{slug}.html"
     page.write_text('<!doctype html><meta charset="utf-8"><title>Substack: ' + html.escape(title) + "</title>"
                     '<body style="max-width:640px;margin:40px auto;font:18px/1.6 Georgia,serif">' + "".join(parts))
@@ -102,6 +106,7 @@ def main():
     print(f"Image     {hero if hero else 'none'}")
     print(f"Caption   {caption or 'none'}")
     print(f"Button    Read the full post -> {url}")
+    print(f"Tags      {tags or 'none'}")
     print(f"Page      {page}")
     if not is_live(url):
         print(f"\nWARNING: {url} is not live. Deploy the website before you send this.")
