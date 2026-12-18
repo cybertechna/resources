@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 
 SITE = "https://cybertechna.com"
@@ -90,18 +91,36 @@ def main():
         parts.append(f'<p>Go further: <a href="{SITE}/resources/{rid}">{html.escape(name)}</a></p>')
 
     tags = ", ".join(t.strip().strip("\"'") for t in (meta.get("tags") or "").strip("[]").split(",") if t.strip())
-    if tags:
-        parts.append(f"<hr><p><small>Tags (not part of the post):</small><br>{html.escape(tags)}</p>")
-
-    page = Path(tempfile.gettempdir()) / f"substack-{slug}.html"
-    page.write_text('<!doctype html><meta charset="utf-8"><title>Substack: ' + html.escape(title) + "</title>"
-                    '<body style="max-width:640px;margin:40px auto;font:18px/1.6 Georgia,serif">' + "".join(parts))
 
     hero = (BLOG / meta["heroImage"]).resolve() if meta.get("heroImage") else None
     caption = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", meta.get("heroCaption") or "")
 
+    def row(label, value):
+        return f"<tr><th>{label}</th><td>{value}</td></tr>"
+
+    fields = [row("Title", html.escape(title)), row("Subtitle", html.escape(meta.get("description", ""))),
+              row("Date", html.escape(str(meta["pubDate"])))]
+    if hero and hero.exists():
+        fields.append(row("Image", f'<img src="{hero.as_uri()}" style="max-width:100%"><br><small>{html.escape(hero.name)}</small>'))
+    else:
+        fields.append(row("Image", "none"))
+    fields += [row("Caption", html.escape(caption) or "none"), row("Button", f'Read the full post &rarr; <a href="{url}">{url}</a>'),
+               row("Tags", html.escape(tags) or "none")]
+
+    css = ("body{max-width:680px;margin:40px auto;font:18px/1.6 Georgia,serif}"
+           "table{border-collapse:collapse;width:100%;font:15px/1.5 -apple-system,sans-serif;margin-bottom:8px}"
+           "th{text-align:left;vertical-align:top;color:#666;padding:6px 14px 6px 0;white-space:nowrap}"
+           "td{padding:6px 0}tr+tr{border-top:1px solid #eee}h2{font:600 13px -apple-system,sans-serif;"
+           "text-transform:uppercase;letter-spacing:.1em;color:#666;margin:32px 0 8px}")
+    page = Path(tempfile.gettempdir()) / f"substack-{slug}.html"
+    page.write_text('<!doctype html><meta charset="utf-8"><title>Substack: ' + html.escape(title) + "</title>"
+                    f"<style>{css}</style><body><h2>Fields</h2><table>" + "".join(fields) +
+                    "</table><h2>Post text (copy from here)</h2>" + "".join(parts))
+
     print(f"\nTitle     {title}   (on your clipboard)")
     print(f"Subtitle  {meta.get('description', '')}")
+    print("Summary   " + textwrap.fill(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(teaser.split())),
+                                       width=88, subsequent_indent=" " * 10))
     print(f"Date      {meta['pubDate']}")
     print(f"Image     {hero if hero else 'none'}")
     print(f"Caption   {caption or 'none'}")
