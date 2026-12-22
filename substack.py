@@ -107,6 +107,11 @@ def main():
     fields += [row("Caption", html.escape(caption) or "none"), row("Button", f'Read the full post &rarr; <a href="{url}">{url}</a>'),
                row("Tags", html.escape(tags) or "none")]
 
+    xpost = " ".join((meta.get("xPost") or "").split())
+    x_len = len(xpost) + 1 + 23  # X counts any link as 23 characters
+    x_html = (f"<h2>X post (copy from here)</h2><p>{html.escape(xpost)}<br>{url}</p>"
+              f"<p style=\"font:14px sans-serif;color:#666\">{x_len} of 280 characters</p>") if xpost else ""
+
     css = ("body{max-width:680px;margin:40px auto;font:18px/1.6 Georgia,serif}"
            "table{border-collapse:collapse;width:100%;font:15px/1.5 -apple-system,sans-serif;margin-bottom:8px}"
            "th{text-align:left;vertical-align:top;color:#666;padding:6px 14px 6px 0;white-space:nowrap}"
@@ -115,12 +120,17 @@ def main():
     page = Path(tempfile.gettempdir()) / f"substack-{slug}.html"
     page.write_text('<!doctype html><meta charset="utf-8"><title>Substack: ' + html.escape(title) + "</title>"
                     f"<style>{css}</style><body><h2>Fields</h2><table>" + "".join(fields) +
-                    "</table><h2>Post text (copy from here)</h2>" + "".join(parts))
+                    "</table><h2>Post text (copy from here)</h2>" + "".join(parts) + x_html)
 
     print(f"\nTitle     {title}   (on your clipboard)")
     print(f"Subtitle  {meta.get('description', '')}")
     print("Summary   " + textwrap.fill(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(teaser.split())),
                                        width=88, subsequent_indent=" " * 10))
+    if xpost:
+        print("X post    " + textwrap.fill(xpost, width=88, subsequent_indent=" " * 10))
+        print(f"          {url}   ({x_len} of 280 characters)" + ("   TOO LONG" if x_len > 280 else ""))
+    else:
+        print("X post    none (add an xPost field to the front matter)")
     print(f"Date      {meta['pubDate']}")
     print(f"Image     {hero if hero else 'none'}")
     print(f"Caption   {caption or 'none'}")
